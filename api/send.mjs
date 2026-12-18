@@ -15,7 +15,7 @@ export function handler(env=process.env, request=fetch, now=Date.now) {
   return async (req) => {
     if (req.method!=='POST') return json(405,{ok:false},{Allow:'POST'});
     const origin = field(req.headers.get('origin'));
-    const approved = ['https://galatransfer.ru','https://www.galatransfer.ru',...['VERCEL_URL','VERCEL_BRANCH_URL','VERCEL_PROJECT_PRODUCTION_URL'].map(k=>env[k]?'https://'+env[k]:null)];
+    const approved = ['https://galatransfer.ru','https://www.galatransfer.ru','https://galatransfer.vercel.app',...['VERCEL_URL','VERCEL_BRANCH_URL','VERCEL_PROJECT_PRODUCTION_URL'].map(k=>env[k]?'https://'+env[k]:null)];
     if (origin && !approved.includes(origin)) return json(403,{ok:false});
     if (!(req.headers.get('content-type')||'').toLowerCase().startsWith('application/json')) return json(415,{ok:false});
     let body;
