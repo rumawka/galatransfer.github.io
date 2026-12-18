@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Gala Transfer",
+  "short_name": "Gala Transfer",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#15262e",
+  "theme_color": "#15262e",
+  "icons": [
+    {
+      "src": "/img/favicon/web-app-manifest-192x192.png?v=7",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/favicon/web-app-manifest-512x512.png?v=7",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

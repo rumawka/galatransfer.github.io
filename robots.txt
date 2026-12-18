@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/
+Disallow: /audit/
+Disallow: /scripts/
+Sitemap: https://galatransfer.ru/sitemap.xml

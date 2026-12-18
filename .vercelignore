@@ -1,0 +1,6 @@
+.env*
+.git
+.vercel
+*.zip
+*.log
+*.php

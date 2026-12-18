@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {"source":"/index2","destination":"/","permanent":true},
+    {"source":"/index2.html","destination":"/","permanent":true},
+    {"source":"/index.html","destination":"/","permanent":true},
+    {"source":"/:folder*/index.html","destination":"/:folder*/","permanent":true}
+  ],
+  "rewrites":[{"source":"/api/send.php","destination":"/api/send"}],
+  "headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"}]}]
+}
