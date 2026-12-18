@@ -1,5 +1,15 @@
 const json = (code,payload,headers={}) => Response.json(payload,{status:code,headers:{'Cache-Control':'no-store',...headers}});
 const field = (v) => typeof v === 'string' ? v.trim() : '';
+const escapeHtml = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// Format only the known booking headings. Escape all user-provided text,
+// including tracking values, so malformed Markdown cannot break delivery.
+const telegramHtml = (msg) => {
+  const safe = (s) => escapeHtml(s.replace(/\\([_*\x60\[])/g,'$1'));
+  return msg.split('\n').map(line => {
+    const m = line.match(/^((?:🌟|📍|🏢|🚗|🚙|👥|📅|👤|💬|📊|🎯|🔑) )\*(НОВЫЙ ЗАКАЗ — Gala Transfer|Маршрут:|В какой город:|Тип:|Автомобиль:|Пассажиров:|Дата\/время:|Имя:|Доп\. инфо:|Источник:|Кампания:|Ключ:)\*(.*)$/u);
+    return m ? safe(m[1])+'<b>'+safe(m[2])+'</b>'+safe(m[3]) : safe(line);
+  }).join('\n');
+};
 const hits = new Map(); // best-effort per function instance, not a shared rate limiter
 export function handler(env=process.env, request=fetch, now=Date.now) {
   return async (req) => {
@@ -40,7 +50,7 @@ export function handler(env=process.env, request=fetch, now=Date.now) {
       try {
         const response=await request('https://api.telegram.org/bot'+token+'/sendMessage',{
           method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(8000),
-          body:JSON.stringify({chat_id:id,text:msg,disable_web_page_preview:true})
+          body:JSON.stringify({chat_id:id,text:telegramHtml(msg),parse_mode:'HTML',disable_web_page_preview:true})
         });
         return response.ok&&(await response.json()).ok===true;
       } catch { return false; }
